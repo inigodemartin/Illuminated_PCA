@@ -1,0 +1,38 @@
+{
+  "name": "Illuminated_PCA",
+  "group": "GO-space PCA",
+  "status": "beta",
+  "runs_on": "local",
+  "language": "python",
+  "license": "MIT",
+  "tagline": "Lights up a GO-profile PCA one term at a time: species glow by how strongly they carry that function.",
+  "domains": ["GO", "PCA", "visualisation"],
+  "entrypoint": "scripts/illuminate_PCA.py",
+  "repo": {
+    "url": "https://github.com/inigodemartin/Illuminated_PCA",
+    "visibility": "public",
+    "owner": "self",
+    "branch": "main"
+  },
+  "overview_md": "README.md",
+  "what_for": "A PCA of the species x GO-count matrix where, instead of colouring by lineage, every point is drawn with a size and opacity proportional to how much of one chosen GO term that species carries (optionally adding the whole descendant sub-tree). Heavily annotated species light up and poorly annotated ones fade, so you can see which region of GO space a function lives in. The companion script does it for every term of a GO sub-tree in parallel and renders the ontology as a Graphviz diagram with each PCA embedded in its node.",
+  "inputs": [
+    {"flag": "-m/--matrix", "name": "GO counts matrix", "format": "TSV", "required": true, "description": "Species as rows, GO terms as columns."},
+    {"flag": "-g/--go", "name": "GO term(s)", "format": "list", "required": true, "description": "The terms to illuminate."},
+    {"flag": "-t/--taxa", "name": "Taxon groups", "format": "list", "required": false, "description": "Restrict the plot to these groups."},
+    {"flag": "-d/--count_descendants", "name": "Sub-tree", "format": "flag", "required": false, "description": "Add the counts of every descendant of the term."},
+    {"flag": "-o/--no_outliers", "name": "Robust scaling", "format": "flag", "required": false, "description": "Keep extreme species from dominating the picture."}
+  ],
+  "outputs": [
+    {"path": "illuminated_pca_<GO_ID>.png", "format": "PNG", "description": "One PCA per illuminated term."},
+    {"path": "GO tree diagram", "format": "Graphviz", "description": "The ontology sub-tree with a PCA inside every node."}
+  ],
+  "usage": "python3 scripts/illuminate_PCA.py -m go_matrix.tsv -g GO:0009506 -d -o",
+  "requirements": {
+    "tools": ["graphviz"],
+    "notes": "No VERSION string, no CHANGELOG and no test folder yet — the oldest of the set and the furthest from the coding blueprint."
+  },
+  "consumes": ["FANTASIA", "NCBI taxonomy"],
+  "produces_for": [],
+  "related": ["IkusiGO"]
+}
