@@ -137,6 +137,42 @@ Consistency check: Fungi here (whole proteome) 4.6 % sits between the dark (7.4 
 
 Report: `reports/06_go_taxon_constraint_report_es.{html,pdf}` (Spanish, figures embedded, built with weasyprint from a template; reports/ is not in git).
 
+## Audit of `data/go_taxon_constraints.tsv` against geneontology.org (2026-12-09)
+Checked against https://geneontology.org/docs/taxon-constraints/ and the files it links.
+
+**What we have is right, but it is only the asserted layer.** Against today's `go-edit.obo`
+(same source, same parser) the TSV is 99.6 % identical: 1657 constraints, 6 dropped since
+October (e.g. GO:0019905 flipped from `only_in Bacteria` to `never_in Bacteria`), 24 added.
+`go_taxon_unions.tsv` matches `go-taxon-groupings.obo` exactly (15 unions, same members;
+the 7 unions the official computed file uses are all there). The parser loses nothing:
+go-edit encodes constraints only as `is_a: onlyin:` / `is_a: neverin:` (939 + 737 lines, no
+`RO:0002161` / `RO:0002162` anywhere in it).
+
+**What is missing: the inferred layer.** The page recommends
+`http://current.geneontology.org/ontology/imports/go-computed-taxon-constraints.obo`
+(`relationship: RO:0002162` = in_taxon, `property_value: RO:0002161` = never_in_taxon):
+**26 189 constraints on 17 721 GO terms**, asserted *and* inferred by GO's own reasoner
+(since Sept 2024 every term carries its constraint directly). Our 1657 asserted ones
+propagated through is_a + part_of over `go-basic_2025.obo` reach 12 989 terms. Comparing by
+logical implication (only_in S implies only_in T if S ⊆ T; never_in S implies never_in T if
+T ⊆ S; only_in S implies never_in T if S and T are disjoint):
+- direction "do we invent constraints?" — **42 of 41 202 (0.1 %) in 19 terms** are not
+  backed by the official file, mostly the October/December ontology drift. Every violation
+  we report is legitimate.
+- direction "do we miss constraints?" — **27.4 % of the official constraints on shared
+  terms are not recovered** (5064, 3997 of them `only_in`), plus 5342 terms (7716
+  constraints) we never constrain at all. Typical loss: `only_in Vertebrata` / `only_in
+  Chordata` on development terms, which GO infers through OWL axioms (intersection_of,
+  has_part, anatomy equivalences) that go-basic does not carry, while we only have
+  `never_in Bacteria/Archaea` inherited from a parent.
+
+Impact on the dark-proteome matrices: of their 21 855 GO columns we constrain 7167, the
+official file constrains 9723 (+2678 columns, 122 the other way). **So the 7.09 % / 3.35 % /
+0.55 % of Module 1 are a lower bound, as the report says, and probably a loose one.**
+Fix when it matters: build a second TSV straight from `go-computed-taxon-constraints.obo`
+(same four columns, no propagation needed) and rerun `dark_proteome_taxon_check.py` with
+`--constraints`. Not done yet.
+
 ## Incompatibilities vs dark-proteome size (2026-10-05)
 `scripts/dark_proteome_incompat_vs_size.py` → `incompat_vs_size/results/` (correlations TSV, binned TSV, 4-panel scatter). Spearman rho of % incompatible annotations vs dark share of the proteome (all / Fungi / angiosperms): dark +0.42 / +0.26 / +0.55; both +0.56 / +0.46 / +0.50; homology +0.65 / +0.61 / +0.42; FANTASIA-all +0.68 / +0.63 / +0.74. Binned medians (dark share < 20 % → > 60 %): dark 3.8 → 7.9 %, both 1.3 → 4.4 %, homology 0.16 → 1.85 %. Reading: a big dark proteome marks a species far from the well-annotated organisms, where every source fails (even homology, 11×); the dark-specific error saturates above ~40 % dark share in fungi; dark error tracks dark-protein length (rho −0.29) more than dark-protein count (−0.07). Section 2.3 of the report.
 
