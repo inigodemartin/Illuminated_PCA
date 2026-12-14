@@ -19,7 +19,7 @@ Anthoceros_agrestis	Hornworts base	AnagrOXFv1	HWBASE_AnagrOXFv1	NA
 Anthoceros_fusiformis	Hornworts base	AnfusV1	HWBASE_AnfusV1	NA
 Antirrhinum_hispanicum	CNCB/GWH	GWHBJVQ00000000	CNCB_GWHBJVQ00000000	NA
 Atropa_belladonna	CNCB/GWH	GWHBOWM00000000	CNCB_GWHBOWM00000000	GCA_978020845.1
-Chloranthus_sessilifolius	CNCB/GWH	CNGB_GWHBFRY00000000	CNGB_GWHBFRY00000000_1	GCA_021018995.1
+Chloranthus_sessilifolius	CNCB/GWH	GWHBFRY00000000	CNGB_GWHBFRY00000000_1	GCA_021018995.1
 Cinnamomum_camphora	Figshare	20647452	Figshare20647452	NA
 Gnetum_montanum	CNGB (CNSA)	CNA0022761	CNGB_CNA0022761	GCA_015680685.1
 Huperzia_asiatica	Figshare	HuperziaV1	Figshare_HuperziaV1	NA
@@ -28,7 +28,7 @@ Leiosporoceros_dussii	Hornworts base	LedusV1	HWBASE_LedusV1	NA
 Leucaena_leucocephala	NCBI	GCA_037074615.1	NCBI_GCA_037074615_1	GCA_037074615.1
 Megaceros_flagellaris	Hornworts base	MeflaV1	HWBASE_MeflaV1	NA
 Nicotiana_benthamiana	otro / lab	BombarelyLab	BombarelyLab	GCA_034376525.1
-Niphotrichum_japonicum	CNCB/GWH	CNGB_GWHDOCL00000000	CNGB_GWHDOCL00000000	NA
+Niphotrichum_japonicum	CNCB/GWH	GWHDOCL00000000	CNGB_GWHDOCL00000000	NA
 Notothylas_orbicularis	Hornworts base	NoorbV1	HWBASE_NoorbV1	NA
 Paraphymatoceros_pearsonii	Hornworts base	PapeaV1	HWBASE_PapeaV1	NA
 Phaeoceros_carolinianus	Hornworts base	PhcarV1	HWBASE_PhcarV1	NA
@@ -42,4 +42,4 @@ Sequoia_sempervirens	TreeGenes	Sese21	TreeGenesDB_Sese21	GCA_007258455.2
 Solanum_melongena	SolGenomics	SME_HQ	Solgenomics_SME_HQ	GCA_054833465.1
 Thuja_plicata	Phytozome	572	Phytozome_572	GCA_018584345.1
 Torreya_grandis	Figshare	21089869	Figshare_21089869	GCA_037957365.1
-Welwitschia_mirabilis	CNCB/GWH	CNGB_GWHBAZE00000000	CNGB_GWHBAZE00000000	GCA_051453625.1
+Welwitschia_mirabilis	CNCB/GWH	GWHBAZE00000000	CNGB_GWHBAZE00000000	GCA_051453625.1
