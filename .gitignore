@@ -11,6 +11,7 @@ results/
 !data/go_taxon_unions.tsv
 !data/species_lineage_taxids.tsv
 !data/species_lineage.tsv
+!data/annotation_source_44sp.tsv
 
 # Generated outputs / build artifacts
 test_*.html
